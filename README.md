@@ -1,39 +1,141 @@
-# EX467 — laboratório de prática (AAP 2.6)
+# EX467 — Exam Preparation Guide
 
-Material autoral, não reproduz recursos reais do exame. O simulador tem 61 questões e cronômetro fixo de quatro horas. Use as questões individualmente ou em blocos.
+<img align="right" src="assets/ex467.png" width="200" alt="Red Hat EX467">
 
-## Preparação
-1. Publique o conteúdo deste pacote em um repositório Git seu, branch `main`. Para Task 23, crie também `develop` em um repositório privado que contenha os mesmos arquivos. Não publique credenciais nem backups. Use GitHub Pages somente se quiser expor o simulador e suas dicas.
-2. Em Projects no AAP, use a URL desse Git. Os playbooks estão em subpastas temáticas de `playbooks/`; selecione o caminho relativo completo no job template, por exemplo `playbooks/connectivity/check-hosts.yml`. O inventário de exemplo para Task 19 é `inventories/inventory.yml`.
-3. Utilize AAP 2.6 de laboratório com acesso administrativo, hosts reais e credenciais fornecidas pelo seu ambiente. Ajuste os aliases web1/db1, IPs e nomes de nós para os recursos reais. O Git não cria VMs, usuários do sistema, SMTP, registry ou mesh.
-4. Para Task 02, prepare a imagem local conforme `materials/execution-environments/lab-ee/README.md`. O artefato da collection está em `materials/collections/lab-tools-1.0.0.tar.gz`; seu código-fonte está em `materials/collections/lab-tools/`. Para exercícios de construção e versionamento, faça uma cópia e trabalhe nela.
-5. As tasks de API/collections pedem que você escreva o código; `materials/api/launch.sh` é apenas um esqueleto opcional. Backup e mesh exigem uma instalação isolada e o inventário original do instalador; não há senhas ou inventário operacional no pacote.
+**Red Hat Certified Specialist in Managing Automation with Ansible Automation Platform**
+
+Este repositório contém recursos e exercícios práticos para a preparação para o exame EX467 da Red Hat, utilizando o **Ansible Automation Platform (AAP) 2.6**.
+
+O conteúdo foi elaborado com base nos objetivos oficiais do exame e nos treinamentos:
+
+- **AU374** — Developing Advanced Automation with Red Hat Ansible Automation Platform.
+- **AU467** — Managing Enterprise Automation with Red Hat Ansible Automation Platform.
+
+<br clear="all">
+
+<p align="center">
+  <strong>
+    <a href="https://shelldamonteiro.github.io/EX467/">Acessar EX467 Simulator</a>
+  </strong>
+  <br>
+  <sub>61 questões práticas · AAP 2.6 · 4 horas de simulação</sub>
+</p>
+
+## Funcionalidades do simulador
+
+- 61 questões práticas baseadas nos objetivos do exame.
+- Questões de nível básico, intermediário e avançado.
+- Dicas de resolução com comandos, exemplos e orientações.
+- Cronômetro de quatro horas, com opções de iniciar, pausar e finalizar.
+- Marcação individual dos requisitos de cada questão.
+- Controle de progresso através das opções Revisit e Done.
+- Playbooks e arquivos de apoio disponibilizados para a realização dos exercícios.
+
+## Conteúdos abordados
+
+| Área de conhecimento | Questões |
+|---|---:|
+| Collections e Execution Environments | 6 |
+| Gerenciamento de acesso ao AAP | 6 |
+| Inventários e credentials | 8 |
+| Projetos e job templates | 6 |
+| Workflows | 6 |
+| Surveys, schedules e notificações | 6 |
+| API, collections e webhooks | 9 |
+| Manutenção, backup e troubleshooting | 6 |
+| Automation Mesh | 8 |
+| **Total** | **61** |
+
+## Estrutura do repositório
+
+```text
+EX467/
+├── assets/
+│   └── ex467.png
+├── inventories/
+│   └── inventory.yml
+├── materials/
+│   ├── api/
+│   ├── collections/
+│   ├── execution-environments/
+│   └── mesh/
+├── playbooks/
+│   ├── application/
+│   ├── collections/
+│   ├── connectivity/
+│   ├── credentials/
+│   ├── inventory/
+│   ├── surveys/
+│   └── workflows/
+├── .gitignore
+├── index.html
+└── README.md
+```
+
+| Diretório / Arquivo | Finalidade |
+|---|---|
+| `assets/` | Imagens e recursos visuais. |
+| `inventories/` | Inventários de exemplo para os exercícios. |
+| `materials/api/` | Arquivos de apoio para utilização da API do AAP. |
+| `materials/collections/` | Código-fonte e artefatos de collections. |
+| `materials/execution-environments/` | Arquivos para construção de execution environments. |
+| `materials/mesh/` | Arquivos de apoio para configuração da automation mesh. |
+| `playbooks/` | Playbooks previamente disponibilizados, organizados por finalidade. |
+| `index.html` | Interface web do simulador. |
 
 ## Playbooks fornecidos
-| Job template / finalidade | Arquivo |
-|---|---|
-| Check Hosts / Remote Check / conectividade | playbooks/connectivity/check-hosts.yml |
-| Deploy App / surveys / webhook | playbooks/application/deploy-app.yml |
-| Notify Failure | playbooks/workflows/notify-failure.yml |
-| Falha intencional | playbooks/workflows/fail.yml |
-| Auditoria | playbooks/workflows/audit.yml |
-| Precedência de variáveis | playbooks/inventory/variables.yml |
-| Privilege escalation | playbooks/credentials/become.yml |
-| Survey Password | playbooks/surveys/secret.yml |
-| Validação automática (allow_deploy) | playbooks/workflows/validate.yml |
-| Consumo de collection | playbooks/collections/check-collection.yml |
 
-Para o fluxo de falha e auditoria, use um inventário que permita localhost. O playbook de implantação apenas cria um arquivo de teste em /tmp. Para testar acesso remoto, use hosts reais; localhost não substitui uma rede segregada.
+Os playbooks abaixo estão disponíveis para utilização durante os exercícios, permitindo que o foco seja a configuração e a administração dos recursos do Ansible Automation Platform.
+
+| Playbook | Finalidade |
+|---|---|
+| [`check-hosts.yml`](playbooks/connectivity/check-hosts.yml) | Validar a conectividade com os hosts. |
+| [`deploy-app.yml`](playbooks/application/deploy-app.yml) | Simular a implantação de uma aplicação. |
+| [`check-collection.yml`](playbooks/collections/check-collection.yml) | Validar a utilização de uma collection privada. |
+| [`become.yml`](playbooks/credentials/become.yml) | Validar privilege escalation. |
+| [`variables.yml`](playbooks/inventory/variables.yml) | Validar variáveis e suas precedências. |
+| [`secret.yml`](playbooks/surveys/secret.yml) | Testar surveys com campos do tipo Password. |
+| [`audit.yml`](playbooks/workflows/audit.yml) | Simular uma etapa de auditoria em workflows. |
+| [`fail.yml`](playbooks/workflows/fail.yml) | Provocar uma falha intencional. |
+| [`notify-failure.yml`](playbooks/workflows/notify-failure.yml) | Testar caminhos de falha em workflows. |
+| [`validate.yml`](playbooks/workflows/validate.yml) | Testar condições para continuidade da execução. |
+
+Os exercícios que solicitam explicitamente a criação de playbooks, scripts ou outros arquivos deverão ser desenvolvidos pelo estudante.
+
+## Pré-requisitos
+
+Para realizar os exercícios práticos, é necessário:
+
+- Ambiente de laboratório com Ansible Automation Platform 2.6.
+- Acesso administrativo ao AAP.
+- Hosts disponíveis para execução das automatizações.
+- Credenciais válidas para acesso aos recursos utilizados.
+- Conectividade entre os componentes do ambiente.
+- Acesso ao private automation hub para os exercícios relacionados a collections e execution environments.
+- Infraestrutura adequada para os exercícios de backup e automation mesh.
+
+## Como utilizar
+
+1. Acesse o [EX467 Simulator](https://shelldamonteiro.github.io/EX467/).
+2. Prepare o ambiente de laboratório conforme os requisitos da questão.
+3. Utilize este repositório como origem SCM para os exercícios de criação de projetos no AAP.
+4. Selecione os playbooks e arquivos de apoio indicados nos enunciados.
+5. Realize as configurações solicitadas no ambiente.
+6. Consulte o botão **Dica** quando precisar de auxílio.
+7. Marque os requisitos concluídos e acompanhe seu progresso.
+
+O simulador pode ser utilizado tanto para estudos individuais por assunto quanto para uma simulação cronometrada de quatro horas.
 
 ## Limitações
-Os arquivos YAML foram analisados sintaticamente, mas não executados no AAP. O tar.gz foi montado com manifestos e checksums, não validado pelo Galaxy/Hub. A imagem EE precisa ser construída localmente. Não inclui instalador Red Hat, credenciais, serviços externos ou infraestrutura. As questões de configuração de plataforma e scripts pedidos explicitamente continuam sendo resolvidas pelo aluno.
 
-## Organização
+- Este é um projeto independente de estudos e não possui vínculo oficial com a Red Hat.
+- As questões são autorais, elaboradas com base nos objetivos do exame, e não correspondem necessariamente às questões da certificação real.
+- Os arquivos disponibilizados possuem finalidade educacional e devem ser utilizados em ambientes de laboratório.
+- O repositório não disponibiliza máquinas virtuais, credenciais reais, instaladores ou uma infraestrutura AAP previamente configurada.
+- Algumas questões exigem recursos adicionais, como servidores SMTP, registries e nós da automation mesh.
+- Os nomes dos hosts, endereços IP e demais parâmetros devem ser adaptados ao ambiente utilizado.
+- Os playbooks foram validados sintaticamente, mas ainda não foram integralmente homologados em um ambiente AAP 2.6.
+- O artefato da collection ainda não foi validado no automation hub, e o execution environment precisa ser construído previamente.
+- As marcações do simulador representam o acompanhamento individual dos estudos, não uma avaliação automática das configurações realizadas no AAP.
 
-O projeto SCM aponta para a raiz do Git. Crie `collections/requirements.yml` na raiz quando solicitado (não é fornecido pronto). Os arquivos de apoio são informações de referência e não requisitos marcáveis.
-
-- `playbooks/`: playbooks fornecidos, separados por finalidade.
-- `inventories/`: inventários de exemplo.
-- `materials/collections/`: código-fonte e artefato da collection.
-- `materials/execution-environments/`: material para construção do EE.
-- `materials/api/` e `materials/mesh/`: esqueletos de apoio.
+---
