@@ -1,0 +1,9 @@
+---
+- name: Validate deployment request
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - ansible.builtin.assert:
+        that: allow_deploy | default(false) | bool
+        fail_msg: Deployment not allowed

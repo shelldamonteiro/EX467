@@ -1,0 +1,4 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+COPY lab-tools-1.0.0.tar.gz /tmp/
+RUN ansible-galaxy collection install /tmp/lab-tools-1.0.0.tar.gz -p /usr/share/ansible/collections && rm /tmp/lab-tools-1.0.0.tar.gz

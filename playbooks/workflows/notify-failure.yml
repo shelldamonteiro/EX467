@@ -1,0 +1,8 @@
+---
+- name: Record failure
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - ansible.builtin.debug:
+        msg: Workflow failure path reached

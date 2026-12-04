@@ -1,0 +1,8 @@
+---
+- name: Audit workflow
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - ansible.builtin.debug:
+        msg: Audit path reached

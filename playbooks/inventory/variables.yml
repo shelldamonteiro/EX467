@@ -1,0 +1,7 @@
+---
+- name: Inspect inventory variables
+  hosts: all
+  gather_facts: false
+  tasks:
+    - ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} port={{ app_port | default('unset') }} environment={{ environment | default('unset') }}"

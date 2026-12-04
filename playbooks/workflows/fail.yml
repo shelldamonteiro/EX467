@@ -1,0 +1,8 @@
+---
+- name: Intentional lab failure
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - ansible.builtin.fail:
+        msg: Intentional failure for workflow testing

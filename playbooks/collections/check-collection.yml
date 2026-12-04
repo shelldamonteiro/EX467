@@ -1,0 +1,6 @@
+---
+- name: Test private collection
+  hosts: all
+  gather_facts: false
+  roles:
+    - lab.tools.check

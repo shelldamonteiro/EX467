@@ -1,0 +1,3 @@
+---
+- ansible.builtin.debug:
+    msg: lab.tools check 1.0.0

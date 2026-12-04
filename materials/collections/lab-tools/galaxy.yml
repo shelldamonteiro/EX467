@@ -1,0 +1,7 @@
+namespace: lab
+name: tools
+version: 1.0.0
+readme: README.md
+authors: [EX467 Lab]
+description: Training collection
+license: [MIT]

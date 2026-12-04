@@ -1,0 +1,12 @@
+---
+- name: Deploy training application
+  hosts: all
+  gather_facts: false
+  tasks:
+    - ansible.builtin.copy:
+        dest: /tmp/ex467-app.conf
+        content: |
+          name={{ app_name | default('demo') }}
+          port={{ app_port | default(8080) }}
+          environment={{ environment | default('dev') }}
+        mode: '0644'
